@@ -10,7 +10,7 @@ jobs:
   build: # make sure build/ci work properly
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Install node dependencies
         run: |
           npm install
@@ -20,7 +20,7 @@ jobs:
         run: |
           npm run all
       - name: Upload dist
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist
@@ -30,9 +30,9 @@ jobs:
     needs:
       - build
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Download dist
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
@@ -46,16 +46,18 @@ jobs:
   publish: # publish dependency-free release with only self-contained dist directory
     if: github.event_name == 'push' && github.ref_name == 'main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     needs:
       - build
       - test
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal access token.
           fetch-depth: 0 # otherwise, there would be errors pushing refs to the destination repository.
       - name: Download dist
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
@@ -65,11 +67,11 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add dist
           git commit -m "Added dist files"
-          git tag v1 -f
+          git tag v2 -f
       - name: Push dist
         uses: ad-m/github-push-action@master
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: dist/v1
+          branch: dist/v2
           tags: true
           force: true

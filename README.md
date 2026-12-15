@@ -63,7 +63,7 @@ steps:
       with:
           toolchain: stable
           override: true
-    - uses: FuelLabs/publish-crates@v1
+    - uses: FuelLabs/publish-crates@v2
       with:
           registry-token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 ```
@@ -77,7 +77,7 @@ steps:
       with:
           toolchain: stable
           override: true
-    - uses: FuelLabs/publish-crates@v1
+    - uses: FuelLabs/publish-crates@v2
       with:
           path: './packages'
           args: --no-verify
@@ -93,7 +93,7 @@ steps:
       with:
           toolchain: stable
           override: true
-    - uses: FuelLabs/publish-crates@v1
+    - uses: FuelLabs/publish-crates@v2
       with:
           dry-run: true
           check-repo: ${{ github.event_name == 'push' }}
@@ -108,7 +108,7 @@ steps:
       with:
           toolchain: stable
           override: true
-    - uses: FuelLabs/publish-crates@v1
+    - uses: FuelLabs/publish-crates@v2
       with:
           registry-token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
           ignore-unpublished-changes: true

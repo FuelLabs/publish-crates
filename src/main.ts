@@ -120,7 +120,12 @@ async function run(): Promise<void> {
                     if (publish_delay) {
                         await delay(publish_delay)
                     }
-                    await exec('cargo', ['update'], exec_opts)
+                    // Refresh the registry index, so that the next package finds
+                    // the one just published. `--dry-run` keeps `Cargo.lock` as it
+                    // is: without it, every dependency moves to its latest version
+                    // and the next packages are verified against versions that
+                    // the repository never built or tested.
+                    await exec('cargo', ['update', '--dry-run'], exec_opts)
                     info(`Package '${package_name}' published successfully`)
                 }
             }
